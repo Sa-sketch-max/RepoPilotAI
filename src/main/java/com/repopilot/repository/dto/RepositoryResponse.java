@@ -15,11 +15,14 @@ public record RepositoryResponse (
     String description,
     String language,
 
+    @JsonProperty("default_branch")
+    String defaultBranch,
+
     @JsonProperty("html_url")
     String htmlUrl,
 
     Owner owner
 ) {
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static class Owner {}
+    public record Owner(String login) {}
 }
