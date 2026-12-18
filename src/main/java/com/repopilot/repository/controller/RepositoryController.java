@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.repopilot.repository.dto.RepositoryIngestionResponse;
+import com.repopilot.repository.service.RepositoryIngestionService;
 
 import java.util.List;
 
@@ -15,10 +17,14 @@ import java.util.List;
 public class RepositoryController {
 
     private final GitHubService gitHubService;
+    private final RepositoryIngestionService ingestionService;
 
-    public RepositoryController(GitHubService gitHubService) {
+    public RepositoryController(
+            GitHubService gitHubService,
+            RepositoryIngestionService ingestionService
+    ) {
         this.gitHubService = gitHubService;
-
+        this.ingestionService = ingestionService;
     }
 
     @PostMapping
@@ -55,5 +61,12 @@ public class RepositoryController {
             @Valid @RequestBody RepositoryRequest request) {
 
         return gitHubService.getEligibleFiles(request.url());
+    }
+
+    @PostMapping("/ingest")
+    public RepositoryIngestionResponse ingestRepository(
+            @Valid @RequestBody RepositoryRequest request
+    ) {
+        return ingestionService.ingestRepository(request.url());
     }
 }
